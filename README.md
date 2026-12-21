@@ -42,6 +42,7 @@ v0.6.2 の次の版から、macOS 13 以降が必要になります。macOS 11�
 ## インストール
 
 1. このページの **Assets** から `.dmg` ファイルをダウンロードします
+   - 中身を確かめたい場合は、**開く前に** [ダウンロードしたファイルの確かめ方](#ダウンロードしたファイルの確かめ方) の 1. を行ってください
 2. ダウンロードした `.dmg` をダブルクリックで開きます
 3. 開いたウィンドウの **`Tegasuku.app` を `Applications` フォルダにドラッグ**します
 
@@ -57,13 +58,17 @@ v0.6.2 の次の版から、macOS 13 以降が必要になります。macOS 11�
 
 ### 1. ファイルの中身が配布時と同じか（SHA-256）
 
-`.dmg` と同じ Release の **`SHA256SUMS.txt`** を同じフォルダにダウンロードし、そのフォルダで次を実行します。
+`.dmg` を**開く前に**行います。`.dmg` と同じ Release の **`SHA256SUMS.txt`** を同じフォルダにダウンロードし、そのフォルダで次を実行します。
 
 ```bash
 shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 ```
 
-ダウンロードしたファイル名のあとに `OK` と出れば、中身は配布時と同じです。`FAILED` と出たら、そのファイルは使わずに消してください。
+結果は次のように読みます。
+
+- **ダウンロードした `.dmg` のファイル名のあとに `OK`** — 中身は配布時と同じです
+- **`FAILED`** — そのファイルは開かずに消してください。すでに `/Applications` に入れていた場合は、`/Applications/Tegasuku.app` も消してください
+- **ダウンロードした `.dmg` の行が出ない**（`no file was verified` と出る場合も含む）— まだ確かめられていません。ブラウザがファイル名を変えている（例: `Tegasuku-arm64 (1).dmg`）と照合されないので、`SHA256SUMS.txt` に書かれた名前に直してから、もう一度実行してください
 
 `SHA256SUMS.txt` がない古い版（v0.6.2 まで）は、`shasum -a 256 <ダウンロードした .dmg>` の結果を、Release のページの Assets に表示される `sha256:` の値と見比べてください。
 
@@ -80,6 +85,8 @@ spctl -a -vv /Applications/Tegasuku.app
 - `accepted`
 - `source=Notarized Developer ID`
 - `origin=Developer ID Application: …` の末尾の括弧が **`(9NCCY884G6)`**（配布元の Team ID）
+
+1 つでも違ったら、`/Applications/Tegasuku.app` とダウンロードした `.dmg` を消してください。
 
 ---
 
