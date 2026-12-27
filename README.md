@@ -47,7 +47,7 @@ v0.7.0 から、macOS 13 以降が必要です。macOS 11・12 の Mac では v0
 | Windows | **Windows 11（64 ビット、x64）** |
 | 必要な権限 | なし |
 
-Windows 版は v0.7.0 の次の版から配布しています。ARM 版の Windows では動作を確認していません。
+Windows 版は v0.8.0 から配布しています。ARM 版の Windows では動作を確認していません。
 
 ---
 
@@ -56,6 +56,8 @@ Windows 版は v0.7.0 の次の版から配布しています。ARM 版の Windo
 ファイルは [最新の Release](https://github.com/kito8/tegasuku-releases/releases/latest) の **Assets** にあります。
 
 ### Mac
+
+> **macOS 11・12 の Mac では、最新版は動きません。** [v0.6.2 の Release](https://github.com/kito8/tegasuku-releases/releases/tag/v0.6.2) の **Assets** からダウンロードしてください。このあとの手順は同じです。
 
 1. **Assets** から `.dmg` ファイルをダウンロードします
    - 中身を確かめたい場合は、**開く前に** [ダウンロードしたファイルの確かめ方](#ダウンロードしたファイルの確かめ方) の 1. を行ってください
@@ -140,10 +142,12 @@ shasum -a 256 -c --ignore-missing SHA256SUMS.txt
 `.exe` を**開く前に**、ダウンロードしたフォルダの PowerShell で次を実行します。
 
 ```powershell
-Get-FileHash .\Tegasuku-x64-setup.exe -Algorithm SHA256
+Get-FileHash ".\Tegasuku-x64-setup.exe" -Algorithm SHA256
 ```
 
-表示された `Hash` の値を、同じ Release の **`SHA256SUMS.txt`** にある `Tegasuku-x64-setup.exe` の行と見比べます（大文字と小文字の違いは関係ありません）。値が違ったら、そのファイルは開かずに消してください。
+**`" "` の中は、いまダウンロードしたファイルの名前に合わせてください。** 同じ名前のファイルが前からあると、ブラウザが `Tegasuku-x64-setup (1).exe` のような名前で保存します。そのまま実行すると、古いほうのファイルを確かめてしまいます。
+
+表示された `Hash` の値を、同じ Release の **`SHA256SUMS.txt`** にある `Tegasuku-x64-setup.exe` の行と見比べます（大文字と小文字の違いは関係ありません）。同じなら、**確かめたそのファイル**を開きます。値が違ったら、開かずに消してください。
 
 ### 2. 配布元が署名・公証したアプリか（Mac）
 
